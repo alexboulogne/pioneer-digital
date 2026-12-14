@@ -825,9 +825,9 @@ pointer-events: none;
             leaving money on the table. No obligation.
           </p>
 
-          <form id="auditForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input id="auditEmail" type="email" placeholder="Enter your email" class="flex-1 border rounded-full px-6 py-3.5 md:py-4 placeholder-gray-500 focus:outline-none focus:border-rose-500 transition-colors backdrop-blur-sm bg-white/10 border-white/20 text-white">
-            <button type="submit" class="md:py-4 hover:bg-rose-500 transition-colors shadow-rose-900/50 font-bold text-white bg-rose-600 rounded-full pt-3.5 pr-8 pb-3.5 pl-8 shadow-lg">
+          <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input type="email" placeholder="Enter your email" class="flex-1 border rounded-full px-6 py-3.5 md:py-4 placeholder-gray-500 focus:outline-none focus:border-rose-500 transition-colors backdrop-blur-sm bg-white/10 border-white/20 text-white">
+            <button type="button" class="md:py-4 hover:bg-rose-500 transition-colors shadow-rose-900/50 font-bold text-white bg-rose-600 rounded-full pt-3.5 pr-8 pb-3.5 pl-8 shadow-lg">
               Get Audit
             </button>
           </form>
@@ -909,74 +909,15 @@ pointer-events: none;
             Book a Call
           </h2>
           <p class="text-base md:text-lg text-gray-500 font-light max-w-2xl mx-auto">
-            Tell us about your business and we'll set up a no-commitment
-            discovery call to discuss how we can help you grow.
+            Book a no-commitment discovery call to discuss how we can help you
+            grow.
           </p>
         </div>
-        <div class="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-gray-200 shadow-sm overflow-hidden">
-          <!-- Lead form (A2P 10DLC opt-in evidence: optional, unchecked SMS consent box + Privacy/Terms links) -->
-          <form id="leadForm" class="p-6 md:p-10 text-left" novalidate>
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label for="lf-name" class="block text-xs font-montserrat font-semibold uppercase tracking-wider text-gray-500 mb-2">Full name *</label>
-                <input id="lf-name" name="full_name" type="text" autocomplete="name" required placeholder="Jane Smith" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-colors">
-              </div>
-              <div>
-                <label for="lf-business" class="block text-xs font-montserrat font-semibold uppercase tracking-wider text-gray-500 mb-2">Business name *</label>
-                <input id="lf-business" name="business_name" type="text" autocomplete="organization" required placeholder="Smith Roofing" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-colors">
-              </div>
-              <div>
-                <label for="lf-email" class="block text-xs font-montserrat font-semibold uppercase tracking-wider text-gray-500 mb-2">Email *</label>
-                <input id="lf-email" name="email" type="email" autocomplete="email" required placeholder="jane@smithroofing.com" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-colors">
-              </div>
-              <div>
-                <label for="lf-phone" class="block text-xs font-montserrat font-semibold uppercase tracking-wider text-gray-500 mb-2">Mobile phone *</label>
-                <input id="lf-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(555) 555-5555" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-colors">
-              </div>
-              <div class="sm:col-span-2">
-                <label for="lf-website" class="block text-xs font-montserrat font-semibold uppercase tracking-wider text-gray-500 mb-2">Business website</label>
-                <input id="lf-website" name="website" type="text" autocomplete="url" placeholder="smithroofing.com" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-colors">
-              </div>
-              <div class="sm:col-span-2">
-                <label for="lf-message" class="block text-xs font-montserrat font-semibold uppercase tracking-wider text-gray-500 mb-2">What do you want help with? *</label>
-                <textarea id="lf-message" name="message" rows="4" required placeholder="Tell us about your business and where you're stuck." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-colors resize-y"></textarea>
-              </div>
-            </div>
-
-            <!-- Honeypot: hidden from people, bots fill it -->
-            <div class="hidden" aria-hidden="true">
-              <label for="lf-hp">Leave this field empty</label>
-              <input id="lf-hp" name="hp_field" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <!-- SMS consent: two separate boxes (account/service and marketing). Both optional, not pre-checked, not required to submit -->
-            <div class="mt-6 flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
-              <input id="lf-sms" name="sms_consent" type="checkbox" value="yes" class="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 accent-rose-600">
-              <label for="lf-sms" class="text-xs leading-relaxed text-gray-600">
-                I agree to receive account &amp; service text messages (call and assessment booking confirmations, appointment reminders, scheduling and service updates, missed-call text-backs, and replies to my inquiry) from Pioneer Digital LLC at the number provided. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" class="underline text-rose-600 hover:text-rose-700">Privacy Policy</a> &amp; <a href="/terms" class="underline text-rose-600 hover:text-rose-700">Terms</a>.
-              </label>
-            </div>
-            <div class="mt-3 flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
-              <input id="lf-sms-mkt" name="marketing_sms_consent" type="checkbox" value="yes" class="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 accent-rose-600">
-              <label for="lf-sms-mkt" class="text-xs leading-relaxed text-gray-600">
-                I agree to receive recurring automated marketing and promotional text messages (special offers and follow-ups about Pioneer Digital's services) from Pioneer Digital LLC at the number provided. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" class="underline text-rose-600 hover:text-rose-700">Privacy Policy</a> &amp; <a href="/terms" class="underline text-rose-600 hover:text-rose-700">Terms</a>.
-              </label>
-            </div>
-            <p class="mt-2 text-[11px] text-gray-400">Both boxes are optional. You can submit this form without checking either one.</p>
-
-            <p id="leadFormError" class="hidden mt-4 text-sm text-rose-600" role="alert"></p>
-
-            <button type="submit" id="leadFormSubmit" class="mt-6 w-full rounded-full bg-gray-900 px-8 py-4 text-sm font-montserrat font-medium text-white shadow-md transition-all duration-300 hover:bg-rose-600 hover:shadow-lg hover:shadow-rose-500/20 disabled:opacity-60">
-              Request My Free Assessment
-            </button>
-          </form>
-
-          <!-- Shown after submit -->
-          <div id="leadFormSuccess" class="hidden p-6 md:p-10 text-center focus:outline-none" tabindex="-1">
-            <h3 class="text-2xl md:text-3xl font-serif font-medium text-gray-900 mb-3 tracking-tight">Thanks, we got it.</h3>
-            <p class="text-sm md:text-base text-gray-500 font-light max-w-md mx-auto">We'll be in touch within one business day. Want to skip the wait? Pick a time below.</p>
-            <div id="leadFormCalendar" class="mt-6 w-full" style="min-width:320px;height:700px;"></div>
-          </div>
+        <div class="w-full bg-white rounded-[2rem] border border-gray-200 shadow-sm overflow-hidden">
+          <!-- Calendly inline widget begin -->
+          <div class="calendly-inline-widget w-full" data-url="https://calendly.com/alexboulogne/revenue-leak-assessment?hide_event_type_details=1&hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
+          <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+          <!-- Calendly inline widget end -->
         </div>
       </section>
     </main>
@@ -1020,80 +961,8 @@ pointer-events: none;
 
       <div class="max-w-7xl mx-auto mt-12 md:mt-16 pt-8 border-t text-center text-[10px] md:text-xs font-montserrat border-gray-100 text-gray-400">
         <p>© 2026 Pioneer Digital. All rights reserved.</p>
-        <p class="mt-3">
-          <a href="/privacy" class="underline transition-colors hover:text-rose-600">Privacy Policy</a>
-          <span class="mx-2">·</span>
-          <a href="/terms" class="underline transition-colors hover:text-rose-600">Terms &amp; Conditions</a>
-        </p>
       </div>
     </footer>
 
-
-    <script>
-    (function () {
-      var form = document.getElementById('leadForm');
-      if (!form) return;
-      var success = document.getElementById('leadFormSuccess');
-      var errorEl = document.getElementById('leadFormError');
-      var submitBtn = document.getElementById('leadFormSubmit');
-      var CALENDAR_URL = 'https://calendly.com/alexboulogne/revenue-leak-assessment?hide_event_type_details=1&hide_gdpr_banner=1';
-
-      // The email-only box higher on the page hands off to this form.
-      var audit = document.getElementById('auditForm');
-      if (audit) {
-        audit.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var email = document.getElementById('auditEmail').value;
-          if (email) document.getElementById('lf-email').value = email;
-          document.getElementById('book-call').scrollIntoView({ behavior: 'smooth' });
-          document.getElementById('lf-name').focus({ preventScroll: true });
-        });
-      }
-
-      function showCalendar() {
-        var parent = document.getElementById('leadFormCalendar');
-        var s = document.createElement('script');
-        s.src = 'https://assets.calendly.com/assets/external/widget.js';
-        s.async = true;
-        s.onload = function () {
-          if (window.Calendly) window.Calendly.initInlineWidget({ url: CALENDAR_URL, parentElement: parent });
-        };
-        document.body.appendChild(s);
-      }
-
-      function done() {
-        form.classList.add('hidden');
-        success.classList.remove('hidden');
-        success.focus({ preventScroll: true });
-        document.getElementById('book-call').scrollIntoView({ behavior: 'smooth' });
-        showCalendar();
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        errorEl.classList.add('hidden');
-        if (!form.checkValidity()) {
-          errorEl.textContent = 'Please fill in your name, business name, a valid email, your phone, and what you want help with.';
-          errorEl.classList.remove('hidden');
-          var bad = form.querySelector(':invalid');
-          if (bad) bad.focus();
-          return;
-        }
-        var data = Object.fromEntries(new FormData(form).entries());
-        data.sms_consent = document.getElementById('lf-sms').checked ? 'yes' : 'no';
-        data.marketing_sms_consent = document.getElementById('lf-sms-mkt').checked ? 'yes' : 'no';
-        data.source = 'pioneerdigital.marketing lead form';
-        data.page = window.location.origin + window.location.pathname;
-        data.submitted_at = new Date().toISOString();
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-        fetch('/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        }).then(done).catch(done);
-      });
-    })();
-    </script>
   </body>
 </html>
